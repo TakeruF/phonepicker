@@ -1,0 +1,15 @@
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Claude Code local overrides (machine-specific; shared settings.json is not ignored)
+.claude/settings.local.json
+
+# Logs / dependency dirs, should this become a build-step project
+*.log
+node_modules/
