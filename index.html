@@ -4,16 +4,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PhonePicker</title>
+  <meta name="description" content="AnTuTu performance-first smartphone recommendations, used-price estimates, and real review discovery.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="lang-switcher" id="lang-switcher">
-    <button data-lang="zh">中</button>
-    <button data-lang="ja">日</button>
-    <button data-lang="en">EN</button>
-  </div>
+  <header class="site-header">
+    <a class="brand-lockup" id="brand-home" href="/">
+      <span class="brand-mark">PP</span>
+      <span>PhonePicker<small id="data-stamp"></small></span>
+    </a>
+    <nav>
+      <a href="#catalog/all" id="catalog-link">Index</a>
+      <div class="lang-switcher" id="lang-switcher">
+        <button data-lang="zh" aria-label="中文">中</button>
+        <button data-lang="ja" aria-label="日本語">日</button>
+        <button data-lang="en" aria-label="English">EN</button>
+      </div>
+    </nav>
+  </header>
 
   <main id="app"></main>
+
+  <footer class="site-footer">
+    <span>PhonePicker / Independent device index</span>
+    <span>Performance scores and prices are reference estimates.</span>
+  </footer>
 
   <script src="i18n.js"></script>
   <script src="phones.js"></script>

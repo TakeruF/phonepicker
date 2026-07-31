@@ -1,992 +1,125 @@
-// Phone database snapshot. Update to refresh listings.
-// Prices are approximate launch MSRP in CNY; verify on official sites.
-// scores are 1-5 on each trait; 0 means N/A.
-// Traits: gaming, camera, battery, business, daily, foldable
+// China-market device snapshot, refreshed 2026-08-01.
+// price_cny is approximate launch MSRP. AnTuTu figures below are SoC-level
+// reference estimates: cooling, memory, firmware and benchmark builds vary.
+
+const makePhone = ([
+  id, brand, model, price_cny, release, screen_in, battery_mah, chipset,
+  camera_mp, categories, ratings, official_url, summary
+]) => ({
+  id, brand, model, price_cny, release, screen_in, battery_mah, chipset,
+  camera_mp, categories,
+  scores: {
+    gaming: ratings[0], camera: ratings[1], battery: ratings[2],
+    business: ratings[3], daily: ratings[4], foldable: ratings[5]
+  },
+  official_url,
+  summary
+});
 
 window.PHONES = [
-  // ============ Vivo ============
-  {
-    id: "vivo-x200-ultra",
-    brand: "Vivo",
-    model: "vivo X200 Ultra",
-    price_cny: 6499,
-    release: "2025-04",
-    screen_in: 6.82,
-    battery_mah: 6000,
-    chipset: "Snapdragon 8 Elite",
-    camera_mp: 200,
-    categories: ["flagship", "camera"],
-    scores: { gaming: 5, camera: 5, battery: 5, business: 4, daily: 5, foldable: 0 },
-    official_url: "https://www.vivo.com.cn/",
-    summary: {
-      zh: "X系列影像巅峰，蔡司200MP长焦，专业摄影套件。",
-      ja: "Xシリーズ映像の頂点、ZEISS 200MP望遠、プロ撮影向け。",
-      en: "X-series imaging peak, ZEISS 200MP telephoto, pro photo kit."
-    }
-  },
-  {
-    id: "vivo-x200-pro",
-    brand: "Vivo",
-    model: "vivo X200 Pro",
-    price_cny: 5299,
-    release: "2024-10",
-    screen_in: 6.78,
-    battery_mah: 6000,
-    chipset: "MediaTek Dimensity 9400",
-    camera_mp: 200,
-    categories: ["flagship", "camera"],
-    scores: { gaming: 4, camera: 5, battery: 5, business: 4, daily: 5, foldable: 0 },
-    official_url: "https://www.vivo.com.cn/product/x200pro",
-    summary: {
-      zh: "蔡司200MP长焦，天玑9400旗舰，6000mAh大电池。",
-      ja: "ZEISS 200MP望遠、Dimensity 9400、6000mAh大容量。",
-      en: "ZEISS 200MP telephoto, Dimensity 9400, 6000mAh battery."
-    }
-  },
-  {
-    id: "vivo-x200",
-    brand: "Vivo",
-    model: "vivo X200",
-    price_cny: 4299,
-    release: "2024-10",
-    screen_in: 6.67,
-    battery_mah: 5800,
-    chipset: "MediaTek Dimensity 9400",
-    camera_mp: 50,
-    categories: ["flagship", "camera"],
-    scores: { gaming: 4, camera: 4, battery: 5, business: 4, daily: 5, foldable: 0 },
-    official_url: "https://www.vivo.com.cn/",
-    summary: {
-      zh: "蔡司T*三摄，小直屏旗舰，天玑9400性能怪兽。",
-      ja: "ZEISS T*三眼、小型直画面旗艦、Dimensity 9400。",
-      en: "ZEISS T* triple cam, compact flat screen, Dimensity 9400."
-    }
-  },
-  {
-    id: "vivo-x100-pro",
-    brand: "Vivo",
-    model: "vivo X100 Pro",
-    price_cny: 4299,
-    release: "2023-11",
-    screen_in: 6.78,
-    battery_mah: 5400,
-    chipset: "MediaTek Dimensity 9300",
-    camera_mp: 50,
-    categories: ["camera"],
-    scores: { gaming: 4, camera: 5, battery: 4, business: 4, daily: 4, foldable: 0 },
-    official_url: "https://www.vivo.com.cn/",
-    summary: {
-      zh: "蔡司APO超级长焦，1英寸主摄，影像经典。",
-      ja: "ZEISS APO超望遠、1インチメイン、定番映像機。",
-      en: "ZEISS APO super tele, 1-inch main, classic imaging."
-    }
-  },
-  {
-    id: "iqoo-13",
-    brand: "Vivo",
-    model: "iQOO 13",
-    price_cny: 3999,
-    release: "2024-11",
-    screen_in: 6.82,
-    battery_mah: 6150,
-    chipset: "Snapdragon 8 Elite",
-    camera_mp: 50,
-    categories: ["gaming", "flagship"],
-    scores: { gaming: 5, camera: 3, battery: 5, business: 3, daily: 5, foldable: 0 },
-    official_url: "https://www.vivo.com.cn/",
-    summary: {
-      zh: "2K直屏+骁龙8 Elite，电竞旗舰，120W快充。",
-      ja: "2Kフラット+Snapdragon 8 Elite、ゲーミング特化、120W。",
-      en: "2K flat + SD 8 Elite, esports flagship, 120W charging."
-    }
-  },
-  {
-    id: "iqoo-12",
-    brand: "Vivo",
-    model: "iQOO 12",
-    price_cny: 3499,
-    release: "2023-11",
-    screen_in: 6.78,
-    battery_mah: 5000,
-    chipset: "Snapdragon 8 Gen 3",
-    camera_mp: 50,
-    categories: ["gaming"],
-    scores: { gaming: 5, camera: 3, battery: 4, business: 3, daily: 4, foldable: 0 },
-    official_url: "https://www.vivo.com.cn/",
-    summary: {
-      zh: "骁龙8 Gen 3电竞旗舰，自研Q1芯片提升帧率。",
-      ja: "SD 8 Gen 3ゲーミング旗艦、自社Q1チップでフレーム向上。",
-      en: "SD 8 Gen 3 esports flagship, in-house Q1 chip for fps."
-    }
-  },
-  {
-    id: "iqoo-neo10",
-    brand: "Vivo",
-    model: "iQOO Neo 10",
-    price_cny: 2299,
-    release: "2024-11",
-    screen_in: 6.78,
-    battery_mah: 6400,
-    chipset: "Snapdragon 8s Gen 3",
-    camera_mp: 50,
-    categories: ["gaming", "mid-range", "budget"],
-    scores: { gaming: 5, camera: 3, battery: 5, business: 3, daily: 5, foldable: 0 },
-    official_url: "https://www.vivo.com.cn/",
-    summary: {
-      zh: "游戏性价比之王，6400mAh大电池，120W快充。",
-      ja: "ゲーミングコスパ王、6400mAh大容量、120W急速。",
-      en: "Gaming value king, 6400mAh battery, 120W charging."
-    }
-  },
-  {
-    id: "iqoo-z9-turbo",
-    brand: "Vivo",
-    model: "iQOO Z9 Turbo",
-    price_cny: 1799,
-    release: "2024-04",
-    screen_in: 6.78,
-    battery_mah: 6000,
-    chipset: "Snapdragon 8s Gen 3",
-    camera_mp: 50,
-    categories: ["budget", "gaming"],
-    scores: { gaming: 4, camera: 3, battery: 5, business: 3, daily: 4, foldable: 0 },
-    official_url: "https://www.vivo.com.cn/",
-    summary: {
-      zh: "千元档性能王，6000mAh长续航。",
-      ja: "1000元台の性能王、6000mAh長時間。",
-      en: "Budget performance king, 6000mAh battery."
-    }
-  },
-  {
-    id: "vivo-s19-pro",
-    brand: "Vivo",
-    model: "vivo S19 Pro",
-    price_cny: 2999,
-    release: "2024-07",
-    screen_in: 6.78,
-    battery_mah: 5500,
-    chipset: "MediaTek Dimensity 9200+",
-    camera_mp: 50,
-    categories: ["mid-range", "camera"],
-    scores: { gaming: 4, camera: 4, battery: 4, business: 3, daily: 5, foldable: 0 },
-    official_url: "https://www.vivo.com.cn/",
-    summary: {
-      zh: "人像拍摄专家，轻薄机身，柔光环。",
-      ja: "ポートレート専門、薄型軽量、ソフトライトリング。",
-      en: "Portrait specialist, slim body, soft-light ring."
-    }
-  },
+  // vivo / iQOO
+  makePhone(["vivo-x300-ultra", "Vivo", "vivo X300 Ultra", 6999, "2026-03", 6.82, 7000, "Snapdragon 8 Elite Gen 5", 200, ["flagship", "camera"], [5,5,5,4,5,0], "https://m.vivo.com.cn/vivo/param/x300ultra", { zh:"双2亿影像旗舰，兼顾超长焦与顶级性能。", ja:"デュアル2億画素を核にした、撮影性能最優先の最上位機。", en:"Dual-200MP imaging flagship with top-tier performance." }]),
+  makePhone(["vivo-x300s", "Vivo", "vivo X300s", 4999, "2026-03", 6.78, 6500, "MediaTek Dimensity 9500+", 200, ["flagship", "camera"], [5,5,5,4,5,0], "https://m.vivo.com.cn/vivo/param/x300s", { zh:"天玑9500+直屏旗舰，长焦与续航均衡。", ja:"Dimensity 9500+搭載。望遠・電池・性能のバランス型。", en:"Dimensity 9500+ flagship balancing telephoto and endurance." }]),
+  makePhone(["vivo-x300-pro", "Vivo", "vivo X300 Pro", 5599, "2025-10", 6.78, 6510, "MediaTek Dimensity 9500", 200, ["flagship", "camera"], [5,5,5,4,5,0], "https://m.vivo.com.cn/vivo/param/x300pro", { zh:"蔡司2亿长焦，适合演唱会与人像拍摄。", ja:"ZEISS 2億画素望遠で、ライブや人物撮影に強い。", en:"ZEISS 200MP telephoto tuned for concerts and portraits." }]),
+  makePhone(["vivo-x300", "Vivo", "vivo X300", 4399, "2025-10", 6.31, 6040, "MediaTek Dimensity 9500", 200, ["flagship", "camera"], [5,5,4,4,5,0], "https://www.vivo.com.cn/vivo/x300/", { zh:"小直屏影像旗舰，轻巧机身也有2亿长焦。", ja:"コンパクトな直画面に2億画素望遠を載せた旗艦機。", en:"Compact flat-screen flagship with a 200MP telephoto." }]),
+  makePhone(["iqoo-15-ultra", "Vivo", "iQOO 15 Ultra", 6199, "2026-02", 6.85, 7400, "Snapdragon 8 Elite Gen 5", 50, ["flagship", "gaming"], [5,3,5,3,5,0], "https://m.vivo.com.cn/vivo/param/iqoo15ultra", { zh:"主动散热电竞旗舰，7400mAh与高帧游戏取向。", ja:"アクティブ冷却と7400mAhを備える本格ゲーミング旗艦。", en:"Active-cooled gaming flagship with a 7400mAh battery." }]),
+  makePhone(["iqoo-15", "Vivo", "iQOO 15", 4199, "2025-10", 6.85, 7000, "Snapdragon 8 Elite Gen 5", 50, ["flagship", "gaming"], [5,3,5,3,5,0], "https://www.vivo.com.cn/vivo/iqoo15/", { zh:"2K直屏性能旗舰，兼顾大电池与高帧游戏。", ja:"2K直画面・大容量電池の高性能ゲーミング機。", en:"2K flat-screen performance flagship built for high frame rates." }]),
+  makePhone(["vivo-s50-pro-mini", "Vivo", "vivo S50 Pro mini", 3699, "2025-12", 6.31, 6500, "Snapdragon 8 Gen 5", 50, ["camera", "compact"], [5,4,5,4,5,0], "https://m.vivo.com.cn/vivo/param/s50promini", { zh:"小屏人像旗舰，轻巧尺寸兼顾高性能。", ja:"小型ボディで人物撮影と高性能を両立。", en:"Compact portrait phone combining portability and flagship speed." }]),
 
-  // ============ OPPO ============
-  {
-    id: "oppo-find-x8-ultra",
-    brand: "OPPO",
-    model: "OPPO Find X8 Ultra",
-    price_cny: 6499,
-    release: "2025-04",
-    screen_in: 6.82,
-    battery_mah: 6100,
-    chipset: "Snapdragon 8 Elite",
-    camera_mp: 50,
-    categories: ["flagship", "camera"],
-    scores: { gaming: 5, camera: 5, battery: 5, business: 5, daily: 5, foldable: 0 },
-    official_url: "https://www.oppo.com/cn/",
-    summary: {
-      zh: "哈苏六摄，1英寸主摄，超大底双潜望。",
-      ja: "HASSELBLAD六眼、1インチメイン、大型デュアル潜望。",
-      en: "Hasselblad six-lens, 1-inch main, dual periscope."
-    }
-  },
-  {
-    id: "oppo-find-x8-pro",
-    brand: "OPPO",
-    model: "OPPO Find X8 Pro",
-    price_cny: 6099,
-    release: "2024-10",
-    screen_in: 6.78,
-    battery_mah: 5910,
-    chipset: "MediaTek Dimensity 9400",
-    camera_mp: 50,
-    categories: ["flagship", "camera"],
-    scores: { gaming: 4, camera: 5, battery: 5, business: 5, daily: 5, foldable: 0 },
-    official_url: "https://www.oppo.com/cn/smartphones/series-find-x/find-x8-pro/",
-    summary: {
-      zh: "哈苏四摄，双潜望，独立快门键，AI影像全能。",
-      ja: "HASSELBLAD四眼、デュアル潜望、独立シャッター、AI撮影。",
-      en: "Hasselblad quad, dual periscope, shutter key, AI imaging."
-    }
-  },
-  {
-    id: "oppo-find-x8",
-    brand: "OPPO",
-    model: "OPPO Find X8",
-    price_cny: 4299,
-    release: "2024-10",
-    screen_in: 6.59,
-    battery_mah: 5630,
-    chipset: "MediaTek Dimensity 9400",
-    camera_mp: 50,
-    categories: ["flagship", "camera"],
-    scores: { gaming: 4, camera: 4, battery: 4, business: 4, daily: 5, foldable: 0 },
-    official_url: "https://www.oppo.com/cn/",
-    summary: {
-      zh: "哈苏三摄小屏旗舰，轻薄设计。",
-      ja: "HASSELBLAD三眼の小型旗艦、薄型軽量デザイン。",
-      en: "Hasselblad triple-cam compact flagship, slim design."
-    }
-  },
-  {
-    id: "oppo-find-x7-ultra",
-    brand: "OPPO",
-    model: "OPPO Find X7 Ultra",
-    price_cny: 5999,
-    release: "2024-01",
-    screen_in: 6.82,
-    battery_mah: 5000,
-    chipset: "Snapdragon 8 Gen 3",
-    camera_mp: 50,
-    categories: ["camera", "flagship"],
-    scores: { gaming: 5, camera: 5, battery: 4, business: 5, daily: 5, foldable: 0 },
-    official_url: "https://www.oppo.com/cn/",
-    summary: {
-      zh: "双潜望哈苏影像，1英寸主摄。",
-      ja: "デュアル潜望HASSELBLAD映像、1インチメイン。",
-      en: "Dual periscope Hasselblad imaging, 1-inch main."
-    }
-  },
-  {
-    id: "oppo-find-n5",
-    brand: "OPPO",
-    model: "OPPO Find N5",
-    price_cny: 9999,
-    release: "2025-02",
-    screen_in: 8.12,
-    battery_mah: 5600,
-    chipset: "Snapdragon 8 Elite",
-    camera_mp: 50,
-    categories: ["foldable", "flagship", "business"],
-    scores: { gaming: 4, camera: 4, battery: 4, business: 5, daily: 4, foldable: 5 },
-    official_url: "https://www.oppo.com/cn/",
-    summary: {
-      zh: "全球最薄折叠屏，展开8.12英寸，哈苏影像。",
-      ja: "世界最薄折りたたみ、展開8.12インチ、HASSELBLAD。",
-      en: "World's thinnest foldable, 8.12\" unfolded, Hasselblad."
-    }
-  },
-  {
-    id: "oppo-reno13-pro",
-    brand: "OPPO",
-    model: "OPPO Reno 13 Pro",
-    price_cny: 3499,
-    release: "2024-11",
-    screen_in: 6.83,
-    battery_mah: 5800,
-    chipset: "MediaTek Dimensity 8350",
-    camera_mp: 50,
-    categories: ["mid-range", "camera"],
-    scores: { gaming: 3, camera: 4, battery: 4, business: 4, daily: 5, foldable: 0 },
-    official_url: "https://www.oppo.com/cn/",
-    summary: {
-      zh: "人像潜望长焦，IP69防水，时尚轻薄。",
-      ja: "ポートレート潜望、IP69防水、ファッショナブル薄型。",
-      en: "Portrait periscope, IP69, slim & stylish."
-    }
-  },
-  {
-    id: "oppo-a5-pro",
-    brand: "OPPO",
-    model: "OPPO A5 Pro",
-    price_cny: 1599,
-    release: "2024-10",
-    screen_in: 6.67,
-    battery_mah: 5800,
-    chipset: "MediaTek Dimensity 6300",
-    camera_mp: 50,
-    categories: ["budget"],
-    scores: { gaming: 2, camera: 3, battery: 5, business: 3, daily: 4, foldable: 0 },
-    official_url: "https://www.oppo.com/cn/",
-    summary: {
-      zh: "硬核抗摔耐用，千元长续航神机。",
-      ja: "タフネス耐衝撃、1000元台の長時間神機。",
-      en: "Rugged & durable, budget long-life champ."
-    }
-  },
+  // OPPO
+  makePhone(["oppo-find-x9-ultra", "OPPO", "OPPO Find X9 Ultra", 6999, "2026-03", 6.82, 7050, "Snapdragon 8 Elite Gen 5", 200, ["flagship", "camera"], [5,5,5,5,5,0], "https://www.oppo.com/cn/smartphones/series-find-x/find-x9-ultra/", { zh:"双2亿哈苏影像旗舰，覆盖主摄与长焦。", ja:"デュアル2億画素のHASSELBLAD最上位カメラ機。", en:"Dual-200MP Hasselblad flagship covering wide and telephoto." }]),
+  makePhone(["oppo-find-x9s-pro", "OPPO", "OPPO Find X9s Pro", 5499, "2026-06", 6.78, 7500, "MediaTek Dimensity 9500+", 200, ["flagship", "camera"], [5,5,5,5,5,0], "https://www.oppo.com/cn/smartphones/series-find-x/find-x9s-pro/", { zh:"天玑9500+与2亿长焦，续航向全能旗舰。", ja:"Dimensity 9500+、2億画素望遠、大容量電池の万能機。", en:"Dimensity 9500+, 200MP telephoto and long flagship endurance." }]),
+  makePhone(["oppo-find-x9-pro", "OPPO", "OPPO Find X9 Pro", 5299, "2025-10", 6.78, 7500, "MediaTek Dimensity 9500", 200, ["flagship", "camera"], [5,5,5,5,5,0], "https://www.oppo.com/cn/smartphones/series-find-x/find-x9-pro/", { zh:"哈苏2亿长焦，7500mAh大电池的全能旗舰。", ja:"HASSELBLAD 2億画素望遠と7500mAhの万能旗艦。", en:"Hasselblad 200MP telephoto flagship with a 7500mAh battery." }]),
+  makePhone(["oppo-find-x9", "OPPO", "OPPO Find X9", 4399, "2025-10", 6.59, 7025, "MediaTek Dimensity 9500", 50, ["flagship", "camera"], [5,4,5,5,5,0], "https://www.oppo.com/cn/smartphones/series-find-x/find-x9/", { zh:"尺寸适中的哈苏旗舰，性能和续航没有短板。", ja:"扱いやすいサイズで性能・撮影・電池を揃えた旗艦機。", en:"Manageable Hasselblad flagship with balanced speed and battery." }]),
+  makePhone(["oppo-find-n6", "OPPO", "OPPO Find N6", 9999, "2026-03", 8.12, 6000, "Snapdragon 8 Elite Gen 5", 200, ["flagship", "foldable", "business"], [5,5,5,5,5,5], "https://www.oppo.com/cn/smartphones/series-find-n/find-n6/", { zh:"轻薄大折叠，2亿影像与6000mAh兼顾办公。", ja:"薄型大画面折りたたみ。2億画素と6000mAhで仕事にも強い。", en:"Slim book-style foldable with 200MP imaging and 6000mAh." }]),
+  makePhone(["oppo-reno16-pro", "OPPO", "OPPO Reno16 Pro", 3699, "2026-05", 6.78, 6200, "MediaTek Dimensity 9500s", 200, ["camera", "mid-range"], [5,5,4,4,5,0], "https://www.oppo.com/cn/smartphones/series-reno/reno16-pro/", { zh:"2亿人像主摄，性能跨入旗舰区间的轻薄机。", ja:"2億画素ポートレートと旗艦級性能を備える薄型機。", en:"Slim portrait phone with a 200MP camera and flagship-class speed." }]),
+  makePhone(["oppo-k15-pro", "OPPO", "OPPO K15 Pro", 2299, "2026-04", 6.59, 7500, "MediaTek Dimensity 8500 SUPER", 50, ["gaming", "mid-range", "budget"], [4,3,5,3,5,0], "https://www.oppo.com/cn/smartphones/series-k/k15-pro/", { zh:"天玑8500 SUPER、144Hz直屏与7500mAh。", ja:"Dimensity 8500 SUPER、144Hz直画面、7500mAhの高コスパ機。", en:"Dimensity 8500 SUPER value phone with 144Hz and 7500mAh." }]),
 
-  // ============ OnePlus ============
-  {
-    id: "oneplus-13",
-    brand: "OnePlus",
-    model: "OnePlus 13",
-    price_cny: 4499,
-    release: "2024-10",
-    screen_in: 6.82,
-    battery_mah: 6000,
-    chipset: "Snapdragon 8 Elite",
-    camera_mp: 50,
-    categories: ["flagship", "gaming"],
-    scores: { gaming: 5, camera: 4, battery: 5, business: 4, daily: 5, foldable: 0 },
-    official_url: "https://www.oneplus.com/cn/oneplus-13",
-    summary: {
-      zh: "2K东方屏，哈苏三摄，100W快充+50W无线。",
-      ja: "2K東方、HASSELBLAD三眼、100W有線+50W無線。",
-      en: "2K Oriental display, Hasselblad triple, 100W + 50W wireless."
-    }
-  },
-  {
-    id: "oneplus-12",
-    brand: "OnePlus",
-    model: "OnePlus 12",
-    price_cny: 4299,
-    release: "2024-01",
-    screen_in: 6.82,
-    battery_mah: 5400,
-    chipset: "Snapdragon 8 Gen 3",
-    camera_mp: 50,
-    categories: ["flagship"],
-    scores: { gaming: 5, camera: 4, battery: 4, business: 4, daily: 5, foldable: 0 },
-    official_url: "https://www.oneplus.com/cn/",
-    summary: {
-      zh: "2K+哈苏三摄+100W，骁龙8 Gen 3全面旗舰。",
-      ja: "2K+HASSELBLAD+100W、SD 8 Gen 3フル旗艦。",
-      en: "2K + Hasselblad + 100W, SD 8 Gen 3 full flagship."
-    }
-  },
-  {
-    id: "oneplus-ace-5-pro",
-    brand: "OnePlus",
-    model: "OnePlus Ace 5 Pro",
-    price_cny: 3299,
-    release: "2024-12",
-    screen_in: 6.78,
-    battery_mah: 6100,
-    chipset: "Snapdragon 8 Elite",
-    camera_mp: 50,
-    categories: ["gaming", "mid-range"],
-    scores: { gaming: 5, camera: 3, battery: 5, business: 3, daily: 5, foldable: 0 },
-    official_url: "https://www.oneplus.com/cn",
-    summary: {
-      zh: "电竞调校旗舰，王者/原神120fps拉满。",
-      ja: "ゲーミングチューニング旗艦、王者/原神120fps余裕。",
-      en: "Esports-tuned flagship, smooth 120fps in Honor of Kings/Genshin."
-    }
-  },
-  {
-    id: "oneplus-ace-3-pro",
-    brand: "OnePlus",
-    model: "OnePlus Ace 3 Pro",
-    price_cny: 3199,
-    release: "2024-06",
-    screen_in: 6.78,
-    battery_mah: 6100,
-    chipset: "Snapdragon 8 Gen 3",
-    camera_mp: 50,
-    categories: ["gaming", "mid-range"],
-    scores: { gaming: 5, camera: 3, battery: 5, business: 3, daily: 5, foldable: 0 },
-    official_url: "https://www.oneplus.com/cn",
-    summary: {
-      zh: "骁龙8 Gen 3+6100mAh，游戏续航兼顾。",
-      ja: "SD 8 Gen 3+6100mAh、ゲーム×電池両立。",
-      en: "SD 8 Gen 3 + 6100mAh, gaming × battery combined."
-    }
-  },
+  // OnePlus
+  makePhone(["oneplus-15", "OnePlus", "OnePlus 15", 3999, "2025-10", 6.78, 7300, "Snapdragon 8 Elite Gen 5", 50, ["flagship", "gaming"], [5,4,5,4,5,0], "https://www.oneplus.com/cn/15", { zh:"165Hz电竞屏与7300mAh，性能释放激进。", ja:"165Hzと7300mAhを備え、持続性能を重視。", en:"Aggressive sustained performance with 165Hz and 7300mAh." }]),
+  makePhone(["oneplus-15t", "OnePlus", "OnePlus 15T", 3699, "2026-04", 6.32, 7000, "Snapdragon 8 Elite Gen 5", 50, ["flagship", "compact"], [5,4,5,4,5,0], "https://www.oneplus.com/cn/15t", { zh:"小屏满血旗舰，兼顾单手尺寸与大电池。", ja:"片手サイズと大容量電池を両立する小型フルスペック機。", en:"Compact full-power flagship with an unusually large battery." }]),
+  makePhone(["oneplus-ace-6", "OnePlus", "OnePlus Ace 6", 2599, "2025-10", 6.83, 7800, "Snapdragon 8 Elite", 50, ["gaming", "high-end", "budget"], [5,3,5,3,5,0], "https://www.oneplus.com/cn/ace-6", { zh:"骁龙8至尊版下放，7800mAh性能性价比路线。", ja:"Snapdragon 8 Eliteと7800mAhを低価格帯へ投入。", en:"Snapdragon 8 Elite value model backed by a 7800mAh battery." }]),
+  makePhone(["oneplus-turbo-6", "OnePlus", "OnePlus Turbo 6", 2299, "2026-01", 6.78, 9000, "Snapdragon 8s Gen 4", 50, ["gaming", "mid-range", "budget"], [5,3,5,3,5,0], "https://www.oneplus.com/cn/turbo-6", { zh:"第四代骁龙8s与9000mAh，重度续航游戏机。", ja:"Snapdragon 8s Gen 4と9000mAhの長時間ゲーミング機。", en:"Snapdragon 8s Gen 4 gaming phone with a massive 9000mAh battery." }]),
+  makePhone(["oneplus-turbo-6x", "OnePlus", "OnePlus Turbo 6X", 1499, "2026-06", 6.72, 7000, "MediaTek Dimensity 7360 SUPER", 50, ["budget", "battery"], [3,3,5,3,4,0], "https://www.oneplus.com/cn/turbo-6x", { zh:"7000mAh入门长续航，适合日常与备用机。", ja:"7000mAhを備える日常・サブ用途向けの入門機。", en:"7000mAh entry phone for daily use and secondary-device duty." }]),
+  makePhone(["oneplus-ace-6t", "OnePlus", "OnePlus Ace 6T", 2899, "2025-12", 6.83, 8300, "Snapdragon 8 Gen 5", 50, ["gaming", "high-end"], [5,3,5,3,5,0], "https://www.oneplus.com/cn/ace-6t", { zh:"第五代骁龙8与8300mAh，强调帧率和续航。", ja:"Snapdragon 8 Gen 5と8300mAhでゲーム性能を重視。", en:"Snapdragon 8 Gen 5 performance phone focused on frames and battery." }]),
 
-  // ============ Huawei (Vmall) ============
-  {
-    id: "huawei-mate-70-rs",
-    brand: "Huawei",
-    model: "HUAWEI Mate 70 RS 非凡大师",
-    price_cny: 11999,
-    release: "2024-12",
-    screen_in: 6.82,
-    battery_mah: 5700,
-    chipset: "Kirin 9020",
-    camera_mp: 50,
-    categories: ["flagship", "business", "camera"],
-    scores: { gaming: 4, camera: 5, battery: 4, business: 5, daily: 5, foldable: 0 },
-    official_url: "https://www.vmall.com/",
-    summary: {
-      zh: "非凡大师顶配，红枫影像旗舰，鸿蒙NEXT。",
-      ja: "非凡大師最上位、紅楓映像旗艦、HarmonyOS NEXT。",
-      en: "Ultimate edition, Red Maple imaging, HarmonyOS NEXT."
-    }
-  },
-  {
-    id: "huawei-mate-70-pro-plus",
-    brand: "Huawei",
-    model: "HUAWEI Mate 70 Pro+",
-    price_cny: 8499,
-    release: "2024-11",
-    screen_in: 6.8,
-    battery_mah: 5500,
-    chipset: "Kirin 9020",
-    camera_mp: 50,
-    categories: ["flagship", "business", "camera"],
-    scores: { gaming: 4, camera: 5, battery: 4, business: 5, daily: 5, foldable: 0 },
-    official_url: "https://www.vmall.com/",
-    summary: {
-      zh: "商务旗舰顶配，长焦双摄，卫星通信。",
-      ja: "ビジネス旗艦上位、望遠デュアル、衛星通信。",
-      en: "Top business flagship, dual tele, satellite comm."
-    }
-  },
-  {
-    id: "huawei-mate-70-pro",
-    brand: "Huawei",
-    model: "HUAWEI Mate 70 Pro",
-    price_cny: 6499,
-    release: "2024-11",
-    screen_in: 6.8,
-    battery_mah: 5500,
-    chipset: "Kirin 9020",
-    camera_mp: 50,
-    categories: ["flagship", "business", "camera"],
-    scores: { gaming: 4, camera: 5, battery: 4, business: 5, daily: 5, foldable: 0 },
-    official_url: "https://www.vmall.com/",
-    summary: {
-      zh: "鸿蒙NEXT首发，红枫原色相机，商务旗舰。",
-      ja: "HarmonyOS NEXT初搭載、紅楓原色、ビジネス旗艦。",
-      en: "HarmonyOS NEXT debut, Red Maple color, business flagship."
-    }
-  },
-  {
-    id: "huawei-mate-70",
-    brand: "Huawei",
-    model: "HUAWEI Mate 70",
-    price_cny: 5499,
-    release: "2024-11",
-    screen_in: 6.7,
-    battery_mah: 5300,
-    chipset: "Kirin 9020",
-    camera_mp: 50,
-    categories: ["flagship", "business"],
-    scores: { gaming: 3, camera: 4, battery: 4, business: 5, daily: 5, foldable: 0 },
-    official_url: "https://www.vmall.com/",
-    summary: {
-      zh: "标准版Mate 70，商务必备鸿蒙NEXT。",
-      ja: "標準版Mate 70、ビジネス必携HarmonyOS NEXT。",
-      en: "Mate 70 standard, business-ready HarmonyOS NEXT."
-    }
-  },
-  {
-    id: "huawei-mate-xt",
-    brand: "Huawei",
-    model: "HUAWEI Mate XT 非凡大师",
-    price_cny: 19999,
-    release: "2024-09",
-    screen_in: 10.2,
-    battery_mah: 5600,
-    chipset: "Kirin 9010",
-    camera_mp: 50,
-    categories: ["foldable", "flagship", "business"],
-    scores: { gaming: 3, camera: 5, battery: 3, business: 5, daily: 3, foldable: 5 },
-    official_url: "https://www.vmall.com/",
-    summary: {
-      zh: "全球首款三折叠，展开10.2英寸，奢华旗舰。",
-      ja: "世界初の三つ折り、展開10.2インチ、ラグジュアリー。",
-      en: "World's first tri-fold, 10.2\" unfolded, luxury flagship."
-    }
-  },
-  {
-    id: "huawei-mate-x6",
-    brand: "Huawei",
-    model: "HUAWEI Mate X6",
-    price_cny: 12999,
-    release: "2024-11",
-    screen_in: 7.93,
-    battery_mah: 5110,
-    chipset: "Kirin 9020",
-    camera_mp: 50,
-    categories: ["foldable", "flagship", "business"],
-    scores: { gaming: 3, camera: 5, battery: 4, business: 5, daily: 4, foldable: 5 },
-    official_url: "https://www.vmall.com/",
-    summary: {
-      zh: "横向折叠旗舰，红枫影像，鸿蒙NEXT。",
-      ja: "ブック型折りたたみ旗艦、紅楓映像、HarmonyOS NEXT。",
-      en: "Book-style fold flagship, Red Maple imaging, HarmonyOS NEXT."
-    }
-  },
-  {
-    id: "huawei-pura-70-ultra",
-    brand: "Huawei",
-    model: "HUAWEI Pura 70 Ultra",
-    price_cny: 9999,
-    release: "2024-04",
-    screen_in: 6.8,
-    battery_mah: 5200,
-    chipset: "Kirin 9010",
-    camera_mp: 50,
-    categories: ["flagship", "camera"],
-    scores: { gaming: 3, camera: 5, battery: 4, business: 5, daily: 4, foldable: 0 },
-    official_url: "https://www.vmall.com/",
-    summary: {
-      zh: "伸缩式主摄，1英寸超感光，影像美学。",
-      ja: "伸縮式メイン、1インチセンサー、映像美学。",
-      en: "Retractable main cam, 1-inch sensor, imaging aesthetics."
-    }
-  },
-  {
-    id: "huawei-pura-70-pro",
-    brand: "Huawei",
-    model: "HUAWEI Pura 70 Pro",
-    price_cny: 6499,
-    release: "2024-04",
-    screen_in: 6.8,
-    battery_mah: 5050,
-    chipset: "Kirin 9010",
-    camera_mp: 50,
-    categories: ["camera", "flagship"],
-    scores: { gaming: 3, camera: 5, battery: 4, business: 5, daily: 4, foldable: 0 },
-    official_url: "https://www.vmall.com/",
-    summary: {
-      zh: "超聚光XMAGE主摄，人像利器。",
-      ja: "超集光XMAGEメイン、ポートレート向け。",
-      en: "Ultra-lit XMAGE main, portrait powerhouse."
-    }
-  },
-  {
-    id: "huawei-nova-13-pro",
-    brand: "Huawei",
-    model: "HUAWEI nova 13 Pro",
-    price_cny: 3499,
-    release: "2024-10",
-    screen_in: 6.76,
-    battery_mah: 5000,
-    chipset: "Kirin 8000",
-    camera_mp: 50,
-    categories: ["mid-range", "camera"],
-    scores: { gaming: 3, camera: 4, battery: 4, business: 4, daily: 5, foldable: 0 },
-    official_url: "https://www.vmall.com/",
-    summary: {
-      zh: "前后双人像，时尚潮流中端。",
-      ja: "前後デュアルポートレート、ファッションミドル。",
-      en: "Dual portrait cams, stylish mid-range."
-    }
-  },
+  // Huawei
+  makePhone(["huawei-pura90-pro-max", "Huawei", "Huawei Pura 90 Pro Max", 6499, "2026-05", 6.90, 6000, "Kirin 9030S", 200, ["flagship", "camera"], [3,5,5,5,5,0], "https://consumer.huawei.com/cn/phones/pura90-pro-max/", { zh:"2亿长焦影像旗舰，鸿蒙生态与卫星通信取向。", ja:"2億画素望遠、HarmonyOS連携、衛星通信を重視する撮影機。", en:"200MP telephoto flagship centered on HarmonyOS and satellite features." }]),
+  makePhone(["huawei-pura90", "Huawei", "Huawei Pura 90", 4999, "2026-05", 6.70, 6500, "Kirin 9030", 50, ["camera", "business"], [3,5,5,5,5,0], "https://consumer.huawei.com/cn/phones/pura90/", { zh:"新一代鸿蒙影像旗舰，6500mAh兼顾日常续航。", ja:"新世代HarmonyOSカメラ機。6500mAhで日常性能も安定。", en:"Next-generation HarmonyOS camera flagship with 6500mAh." }]),
+  makePhone(["huawei-mate80-pro-max", "Huawei", "Huawei Mate 80 Pro Max", 7999, "2025-11", 6.90, 6000, "Kirin 9030 Pro", 50, ["flagship", "business", "camera"], [4,5,5,5,5,0], "https://consumer.huawei.com/cn/phones/mate80-pro-max/", { zh:"Mate顶级商务旗舰，通信、影像与鸿蒙协同完整。", ja:"通信・撮影・HarmonyOS連携を揃えたMate最上位機。", en:"Top Mate business flagship with complete imaging and connectivity." }]),
+  makePhone(["huawei-mate80-pro", "Huawei", "Huawei Mate 80 Pro", 6499, "2025-11", 6.75, 5750, "Kirin 9030 Pro", 50, ["flagship", "business", "camera"], [4,5,4,5,5,0], "https://consumer.huawei.com/cn/phones/mate80-pro/", { zh:"商务与影像均衡，支持鸿蒙多设备协同。", ja:"ビジネスと撮影を両立するHarmonyOS連携機。", en:"Balanced business and camera flagship for the HarmonyOS ecosystem." }]),
+  makePhone(["huawei-mate80", "Huawei", "Huawei Mate 80", 4699, "2025-11", 6.75, 5750, "Kirin 9030", 50, ["business", "camera"], [3,4,4,5,5,0], "https://consumer.huawei.com/cn/phones/mate80/", { zh:"Mate系列主流款，通信与跨设备办公能力突出。", ja:"通信と複数端末連携に強いMateの標準モデル。", en:"Mainstream Mate model emphasizing connectivity and cross-device work." }]),
+  makePhone(["huawei-mate-x7", "Huawei", "Huawei Mate X7", 12999, "2025-11", 8.00, 5525, "Kirin 9030 Pro", 50, ["flagship", "foldable", "business"], [4,5,4,5,5,5], "https://consumer.huawei.com/cn/phones/mate-x7/", { zh:"8英寸鸿蒙大折叠，面向高端商务与多任务。", ja:"8インチのHarmonyOS大画面折りたたみ。仕事と並行作業向け。", en:"8-inch HarmonyOS foldable designed for premium multitasking." }]),
+  makePhone(["huawei-nova16", "Huawei", "Huawei nova 16", 2999, "2026-06", 6.68, 7000, "Kirin 9010S", 50, ["mid-range", "camera"], [3,4,5,4,5,0], "https://consumer.huawei.com/cn/phones/nova16/", { zh:"7000mAh轻薄人像机，鸿蒙生态入门选择。", ja:"7000mAhの薄型ポートレート機。HarmonyOSの入門候補。", en:"Slim 7000mAh portrait phone and accessible HarmonyOS choice." }]),
 
-  // ============ Realme ============
-  {
-    id: "realme-gt7-pro",
-    brand: "Realme",
-    model: "Realme GT 7 Pro",
-    price_cny: 3599,
-    release: "2024-11",
-    screen_in: 6.78,
-    battery_mah: 6500,
-    chipset: "Snapdragon 8 Elite",
-    camera_mp: 50,
-    categories: ["gaming", "flagship", "budget"],
-    scores: { gaming: 5, camera: 4, battery: 5, business: 3, daily: 5, foldable: 0 },
-    official_url: "https://www.realme.com/cn/realme-gt7-pro",
-    summary: {
-      zh: "骁龙8 Elite+6500mAh，性价比旗舰标杆。",
-      ja: "SD 8 Elite+6500mAh、コスパ旗艦の指標。",
-      en: "SD 8 Elite + 6500mAh, price-performance benchmark."
-    }
-  },
-  {
-    id: "realme-neo7",
-    brand: "Realme",
-    model: "Realme Neo 7",
-    price_cny: 2099,
-    release: "2024-12",
-    screen_in: 6.78,
-    battery_mah: 7000,
-    chipset: "MediaTek Dimensity 9300+",
-    camera_mp: 50,
-    categories: ["gaming", "budget"],
-    scores: { gaming: 5, camera: 3, battery: 5, business: 3, daily: 5, foldable: 0 },
-    official_url: "https://www.realme.com/cn/",
-    summary: {
-      zh: "7000mAh超大电池，天玑9300+，续航怪兽。",
-      ja: "7000mAh超大容量、Dimensity 9300+、電池モンスター。",
-      en: "7000mAh mega battery, Dimensity 9300+, endurance beast."
-    }
-  },
-  {
-    id: "realme-gt-neo6-se",
-    brand: "Realme",
-    model: "Realme GT Neo 6 SE",
-    price_cny: 1799,
-    release: "2024-05",
-    screen_in: 6.78,
-    battery_mah: 5500,
-    chipset: "Snapdragon 7+ Gen 3",
-    camera_mp: 50,
-    categories: ["budget", "gaming"],
-    scores: { gaming: 4, camera: 3, battery: 4, business: 3, daily: 4, foldable: 0 },
-    official_url: "https://www.realme.com/cn/",
-    summary: {
-      zh: "千元亮度王，6000尼特峰值。",
-      ja: "1000元輝度王、ピーク6000nit。",
-      en: "Budget brightness king, 6000-nit peak."
-    }
-  },
-  {
-    id: "realme-13-pro-plus",
-    brand: "Realme",
-    model: "Realme 13 Pro+",
-    price_cny: 1999,
-    release: "2024-08",
-    screen_in: 6.7,
-    battery_mah: 5200,
-    chipset: "Snapdragon 7s Gen 2",
-    camera_mp: 50,
-    categories: ["budget", "camera"],
-    scores: { gaming: 3, camera: 4, battery: 4, business: 3, daily: 4, foldable: 0 },
-    official_url: "https://www.realme.com/cn/",
-    summary: {
-      zh: "潜望长焦进入千元价位。",
-      ja: "潜望望遠が1000元台に。",
-      en: "Periscope tele at budget price."
-    }
-  },
+  // realme
+  makePhone(["realme-gt8-pro", "Realme", "realme GT8 Pro", 3999, "2025-10", 6.79, 7000, "Snapdragon 8 Elite Gen 5", 200, ["flagship", "gaming", "camera"], [5,5,5,3,5,0], "https://www.realme.com/cn/realme-gt-8-pro", { zh:"2亿潜望长焦与顶级芯片，性能影像双旗舰。", ja:"2億画素潜望望遠と最上位SoCを備える性能・撮影両立機。", en:"Performance-camera flagship with 200MP periscope and top-tier silicon." }]),
+  makePhone(["realme-gt8", "Realme", "realme GT8", 2899, "2025-10", 6.79, 7000, "Snapdragon 8 Elite", 50, ["gaming", "high-end", "budget"], [5,4,5,3,5,0], "https://www.realme.com/cn/realme-gt-8", { zh:"骁龙8至尊版与7000mAh，高性能性价比旗舰。", ja:"Snapdragon 8 Eliteと7000mAhの高性能コスパ機。", en:"High-performance value flagship with Snapdragon 8 Elite and 7000mAh." }]),
+  makePhone(["realme-neo8", "Realme", "realme Neo8", 2599, "2026-01", 6.78, 8000, "Snapdragon 8 Gen 5", 50, ["gaming", "high-end", "budget"], [5,3,5,3,5,0], "https://www.realme.com/cn/realme-neo-8", { zh:"165Hz高帧与8000mAh，主打长时间游戏。", ja:"165Hzと8000mAhで長時間ゲームに強い。", en:"165Hz gaming specialist with an 8000mAh battery." }]),
+  makePhone(["realme-neo7-turbo", "Realme", "realme Neo7 Turbo", 1999, "2025-05", 6.80, 7200, "MediaTek Dimensity 9400e", 50, ["gaming", "mid-range", "budget"], [5,3,5,3,4,0], "https://www.realme.com/cn/realme-neo-7-turbo", { zh:"天玑9400e性能下放，7200mAh适合重度用户。", ja:"Dimensity 9400eと7200mAhを手頃な価格で提供。", en:"Affordable Dimensity 9400e performance with a 7200mAh battery." }]),
+  makePhone(["realme-15-pro", "Realme", "realme 15 Pro", 2499, "2025-09", 6.80, 7000, "Snapdragon 7 Gen 4", 50, ["mid-range", "camera"], [4,4,5,3,5,0], "https://www.realme.com/cn/realme-15-pro", { zh:"轻薄人像与7000mAh，面向主流日常用户。", ja:"薄型ポートレートと7000mAhを両立する主流機。", en:"Mainstream portrait phone pairing a slim body with 7000mAh." }]),
+  makePhone(["realme-v70", "Realme", "realme V70", 1199, "2026-04", 6.72, 7000, "MediaTek Dimensity 7360", 50, ["entry", "budget", "battery"], [3,3,5,3,4,0], "https://www.realme.com/cn/realme-phones", { zh:"千元档大电池5G，适合基础日常与备用机。", ja:"大容量電池を備える1000元級5G日常・サブ機。", en:"Entry 5G phone with a large battery for basics and backup use." }]),
 
-  // ============ Xiaomi ============
-  {
-    id: "xiaomi-15-ultra",
-    brand: "Xiaomi",
-    model: "Xiaomi 15 Ultra",
-    price_cny: 6499,
-    release: "2025-02",
-    screen_in: 6.73,
-    battery_mah: 6000,
-    chipset: "Snapdragon 8 Elite",
-    camera_mp: 50,
-    categories: ["flagship", "camera"],
-    scores: { gaming: 5, camera: 5, battery: 5, business: 5, daily: 5, foldable: 0 },
-    official_url: "https://www.mi.com/",
-    summary: {
-      zh: "徕卡光学四摄，1英寸主摄，专业影像旗舰。",
-      ja: "Leica光学四眼、1インチメイン、プロ映像旗艦。",
-      en: "Leica optical quad, 1-inch main, pro imaging flagship."
-    }
-  },
-  {
-    id: "xiaomi-15-pro",
-    brand: "Xiaomi",
-    model: "Xiaomi 15 Pro",
-    price_cny: 5299,
-    release: "2024-10",
-    screen_in: 6.73,
-    battery_mah: 6100,
-    chipset: "Snapdragon 8 Elite",
-    camera_mp: 50,
-    categories: ["flagship", "camera"],
-    scores: { gaming: 5, camera: 5, battery: 5, business: 4, daily: 5, foldable: 0 },
-    official_url: "https://www.mi.com/",
-    summary: {
-      zh: "徕卡长焦升级，6100mAh大电池，全能旗舰。",
-      ja: "Leica望遠UP、6100mAh、万能旗艦。",
-      en: "Leica telephoto upgrade, 6100mAh, all-round flagship."
-    }
-  },
-  {
-    id: "xiaomi-15",
-    brand: "Xiaomi",
-    model: "Xiaomi 15",
-    price_cny: 4499,
-    release: "2024-10",
-    screen_in: 6.36,
-    battery_mah: 5400,
-    chipset: "Snapdragon 8 Elite",
-    camera_mp: 50,
-    categories: ["flagship", "compact"],
-    scores: { gaming: 5, camera: 4, battery: 4, business: 4, daily: 5, foldable: 0 },
-    official_url: "https://www.mi.com/",
-    summary: {
-      zh: "小屏旗舰，徕卡三摄，单手畅享。",
-      ja: "小型旗艦、Leica三眼、片手で快適。",
-      en: "Compact flagship, Leica triple cam, one-hand use."
-    }
-  },
-  {
-    id: "xiaomi-14-ultra",
-    brand: "Xiaomi",
-    model: "Xiaomi 14 Ultra",
-    price_cny: 5999,
-    release: "2024-02",
-    screen_in: 6.73,
-    battery_mah: 5300,
-    chipset: "Snapdragon 8 Gen 3",
-    camera_mp: 50,
-    categories: ["camera", "flagship"],
-    scores: { gaming: 5, camera: 5, battery: 4, business: 4, daily: 4, foldable: 0 },
-    official_url: "https://www.mi.com/",
-    summary: {
-      zh: "徕卡四摄+可变光圈，经典影像旗舰。",
-      ja: "Leica四眼+可変絞り、定番映像旗艦。",
-      en: "Leica quad + variable aperture, classic imaging flagship."
-    }
-  },
-  {
-    id: "redmi-k80-pro",
-    brand: "Xiaomi",
-    model: "Redmi K80 Pro",
-    price_cny: 3299,
-    release: "2024-11",
-    screen_in: 6.67,
-    battery_mah: 6000,
-    chipset: "Snapdragon 8 Elite",
-    camera_mp: 50,
-    categories: ["gaming", "flagship", "budget"],
-    scores: { gaming: 5, camera: 4, battery: 5, business: 3, daily: 5, foldable: 0 },
-    official_url: "https://www.mi.com/",
-    summary: {
-      zh: "骁龙8 Elite+2K屏+120W快充，性价比之王。",
-      ja: "SD 8 Elite+2K+120W、コスパ王者。",
-      en: "SD 8 Elite + 2K + 120W, value king."
-    }
-  },
-  {
-    id: "redmi-k80",
-    brand: "Xiaomi",
-    model: "Redmi K80",
-    price_cny: 2499,
-    release: "2024-11",
-    screen_in: 6.67,
-    battery_mah: 6550,
-    chipset: "Snapdragon 8 Gen 3",
-    camera_mp: 50,
-    categories: ["gaming", "mid-range", "budget"],
-    scores: { gaming: 5, camera: 3, battery: 5, business: 3, daily: 5, foldable: 0 },
-    official_url: "https://www.mi.com/",
-    summary: {
-      zh: "2500元档性能续航双王，6550mAh。",
-      ja: "2500元級性能×電池二冠、6550mAh。",
-      en: "2500 CNY dual-king (perf & battery), 6550mAh."
-    }
-  },
-  {
-    id: "redmi-turbo-4",
-    brand: "Xiaomi",
-    model: "Redmi Turbo 4",
-    price_cny: 1999,
-    release: "2025-01",
-    screen_in: 6.67,
-    battery_mah: 6550,
-    chipset: "MediaTek Dimensity 8400",
-    camera_mp: 50,
-    categories: ["budget", "gaming"],
-    scores: { gaming: 4, camera: 3, battery: 5, business: 3, daily: 5, foldable: 0 },
-    official_url: "https://www.mi.com/",
-    summary: {
-      zh: "天玑8400大电池，千元性能新选择。",
-      ja: "Dimensity 8400大容量、1000元台の新選択。",
-      en: "Dimensity 8400 + big battery, new budget choice."
-    }
-  },
-  {
-    id: "redmi-note-14-pro-plus",
-    brand: "Xiaomi",
-    model: "Redmi Note 14 Pro+",
-    price_cny: 1999,
-    release: "2024-09",
-    screen_in: 6.67,
-    battery_mah: 6200,
-    chipset: "Snapdragon 7s Gen 3",
-    camera_mp: 200,
-    categories: ["budget", "camera"],
-    scores: { gaming: 3, camera: 4, battery: 5, business: 3, daily: 4, foldable: 0 },
-    official_url: "https://www.mi.com/",
-    summary: {
-      zh: "200MP主摄+IP68，千元价位全能。",
-      ja: "200MPメイン+IP68、1000元台の万能機。",
-      en: "200MP main + IP68, budget all-rounder."
-    }
-  },
-  {
-    id: "xiaomi-mix-fold-4",
-    brand: "Xiaomi",
-    model: "Xiaomi MIX Fold 4",
-    price_cny: 8999,
-    release: "2024-07",
-    screen_in: 7.98,
-    battery_mah: 5100,
-    chipset: "Snapdragon 8 Gen 3",
-    camera_mp: 50,
-    categories: ["foldable", "flagship", "business"],
-    scores: { gaming: 4, camera: 4, battery: 4, business: 5, daily: 4, foldable: 5 },
-    official_url: "https://www.mi.com/",
-    summary: {
-      zh: "徕卡四摄横向折叠，商务大屏旗舰。",
-      ja: "Leica四眼ブック型、ビジネス大画面旗艦。",
-      en: "Leica quad book-style fold, business big-screen flagship."
-    }
-  },
-  {
-    id: "xiaomi-mix-flip-2",
-    brand: "Xiaomi",
-    model: "Xiaomi MIX Flip 2",
-    price_cny: 6999,
-    release: "2025-03",
-    screen_in: 6.86,
-    battery_mah: 4800,
-    chipset: "Snapdragon 8 Elite",
-    camera_mp: 50,
-    categories: ["foldable", "flagship"],
-    scores: { gaming: 4, camera: 4, battery: 3, business: 4, daily: 4, foldable: 5 },
-    official_url: "https://www.mi.com/",
-    summary: {
-      zh: "超大外屏翻盖折叠，徕卡双摄。",
-      ja: "超大型外画面クラムシェル、Leicaデュアル。",
-      en: "Large cover screen clamshell, Leica dual cam."
-    }
-  },
+  // Xiaomi / REDMI
+  makePhone(["xiaomi-17-ultra", "Xiaomi", "Xiaomi 17 Ultra", 6999, "2026-02", 6.90, 6000, "Snapdragon 8 Elite Gen 5", 200, ["flagship", "camera"], [5,5,5,4,5,0], "https://www.mi.com/prod/xiaomi-17-ultra", { zh:"徕卡2亿长焦影像旗舰，面向专业创作。", ja:"Leica 2億画素望遠を核にしたプロ撮影向け最上位機。", en:"Leica 200MP telephoto flagship for serious mobile imaging." }]),
+  makePhone(["xiaomi-17-pro-max", "Xiaomi", "Xiaomi 17 Pro Max", 5999, "2025-09", 6.90, 7500, "Snapdragon 8 Elite Gen 5", 50, ["flagship", "camera"], [5,5,5,4,5,0], "https://www.mi.com/prod/xiaomi-17-pro-max", { zh:"大屏徕卡旗舰，副屏设计与7500mAh兼顾。", ja:"大型Leica旗艦。背面ディスプレイと7500mAhを搭載。", en:"Large Leica flagship with rear display and 7500mAh." }]),
+  makePhone(["xiaomi-17", "Xiaomi", "Xiaomi 17", 4499, "2025-09", 6.30, 7000, "Snapdragon 8 Elite Gen 5", 50, ["flagship", "compact", "camera"], [5,4,5,4,5,0], "https://www.mi.com/prod/xiaomi-17", { zh:"小尺寸徕卡旗舰，性能与7000mAh兼得。", ja:"小型Leica旗艦ながら最上位性能と7000mAhを両立。", en:"Compact Leica flagship combining top performance and 7000mAh." }]),
+  makePhone(["xiaomi-17t-pro", "Xiaomi", "Xiaomi 17T Pro", 3999, "2026-06", 6.83, 6500, "MediaTek Dimensity 9500+", 50, ["flagship", "camera"], [5,4,5,4,5,0], "https://www.mi.com/prod/xiaomi-17t-pro", { zh:"天玑9500+性能旗舰，徕卡影像与快充均衡。", ja:"Dimensity 9500+、Leica撮影、急速充電を揃える性能機。", en:"Dimensity 9500+ performance flagship with Leica imaging." }]),
+  makePhone(["redmi-k90-ultra", "Xiaomi", "REDMI K90 Ultra", 2999, "2026-06", 6.83, 8500, "MediaTek Dimensity 9500+", 50, ["flagship", "gaming", "budget"], [5,3,5,3,5,0], "https://www.mi.com/prod/redmi-k90-ultra", { zh:"天玑9500+与8500mAh，极致性能价格比。", ja:"Dimensity 9500+と8500mAhで性能単価を追求。", en:"Extreme performance value with Dimensity 9500+ and 8500mAh." }]),
+  makePhone(["redmi-k90-pro-max", "Xiaomi", "REDMI K90 Pro Max", 4199, "2025-10", 6.90, 7560, "Snapdragon 8 Elite Gen 5", 50, ["flagship", "gaming"], [5,4,5,3,5,0], "https://www.mi.com/prod/redmi-k90-pro-max", { zh:"至尊芯片、7560mAh与大屏，偏重影音游戏。", ja:"最上位SoC・7560mAh・大画面で動画とゲームに強い。", en:"Large-screen gaming flagship with top silicon and 7560mAh." }]),
+  makePhone(["redmi-turbo5-max", "Xiaomi", "REDMI Turbo 5 MAX", 2499, "2026-01", 6.83, 9000, "MediaTek Dimensity 9500s", 50, ["gaming", "mid-range", "budget"], [5,3,5,3,5,0], "https://www.mi.com/prod/redmi-turbo5-max", { zh:"9000mAh超长续航，性能跨级的价格杀手。", ja:"9000mAhと上位性能を低価格で実現するコスパ機。", en:"9000mAh value phone delivering performance above its price." }]),
+  makePhone(["redmi-note17-pro", "Xiaomi", "REDMI Note 17 Pro", 1599, "2026-07", 6.67, 7000, "MediaTek Dimensity 7400-Ultra", 200, ["mid-range", "budget", "camera"], [3,4,5,3,4,0], "https://www.mi.com/prod/redmi-note-17-pro", { zh:"2亿主摄与7000mAh，主流价位重视耐用。", ja:"2億画素と7000mAhを備える耐久重視の主流機。", en:"Durable mainstream phone with 200MP imaging and 7000mAh." }]),
 
-  // ============ Honor ============
-  {
-    id: "honor-magic-7-rsr",
-    brand: "Honor",
-    model: "HONOR Magic 7 RSR Porsche",
-    price_cny: 9999,
-    release: "2025-01",
-    screen_in: 6.8,
-    battery_mah: 5850,
-    chipset: "Snapdragon 8 Elite",
-    camera_mp: 200,
-    categories: ["flagship", "camera", "business"],
-    scores: { gaming: 5, camera: 5, battery: 5, business: 5, daily: 5, foldable: 0 },
-    official_url: "https://www.honor.com/cn/",
-    summary: {
-      zh: "保时捷设计，200MP长焦，奢华顶配。",
-      ja: "ポルシェデザイン、200MP望遠、ラグジュアリー最上位。",
-      en: "Porsche Design, 200MP telephoto, luxury top-tier."
-    }
-  },
-  {
-    id: "honor-magic-7-pro",
-    brand: "Honor",
-    model: "HONOR Magic 7 Pro",
-    price_cny: 5699,
-    release: "2024-10",
-    screen_in: 6.8,
-    battery_mah: 5850,
-    chipset: "Snapdragon 8 Elite",
-    camera_mp: 50,
-    categories: ["flagship", "camera", "business"],
-    scores: { gaming: 4, camera: 5, battery: 5, business: 5, daily: 5, foldable: 0 },
-    official_url: "https://www.honor.com/cn/",
-    summary: {
-      zh: "鹰眼相机长焦，AI通话翻译，全场景旗舰。",
-      ja: "鷹眼望遠、AI通話翻訳、オールシーン旗艦。",
-      en: "Eagle Eye telephoto, AI call translation, all-scene flagship."
-    }
-  },
-  {
-    id: "honor-magic-7",
-    brand: "Honor",
-    model: "HONOR Magic 7",
-    price_cny: 4499,
-    release: "2024-10",
-    screen_in: 6.78,
-    battery_mah: 5850,
-    chipset: "Snapdragon 8 Elite",
-    camera_mp: 50,
-    categories: ["flagship"],
-    scores: { gaming: 4, camera: 4, battery: 5, business: 4, daily: 5, foldable: 0 },
-    official_url: "https://www.honor.com/cn/",
-    summary: {
-      zh: "标准版Magic 7，AI旗舰。",
-      ja: "標準版Magic 7、AI旗艦。",
-      en: "Magic 7 standard, AI flagship."
-    }
-  },
-  {
-    id: "honor-magic-v3",
-    brand: "Honor",
-    model: "HONOR Magic V3",
-    price_cny: 8999,
-    release: "2024-07",
-    screen_in: 7.92,
-    battery_mah: 5150,
-    chipset: "Snapdragon 8 Gen 3",
-    camera_mp: 50,
-    categories: ["foldable", "flagship", "business"],
-    scores: { gaming: 4, camera: 4, battery: 4, business: 5, daily: 4, foldable: 5 },
-    official_url: "https://www.honor.com/cn/",
-    summary: {
-      zh: "最薄横向折叠屏，商务旗舰，7.92英寸大屏。",
-      ja: "最薄ブック型、ビジネス旗艦、7.92インチ。",
-      en: "Thinnest book-fold, business flagship, 7.92\" screen."
-    }
-  },
-  {
-    id: "honor-magic-v-flip",
-    brand: "Honor",
-    model: "HONOR Magic V Flip",
-    price_cny: 6699,
-    release: "2024-07",
-    screen_in: 6.8,
-    battery_mah: 4800,
-    chipset: "Snapdragon 8 Gen 3",
-    camera_mp: 50,
-    categories: ["foldable", "flagship"],
-    scores: { gaming: 4, camera: 4, battery: 3, business: 4, daily: 4, foldable: 5 },
-    official_url: "https://www.honor.com/cn/",
-    summary: {
-      zh: "大外屏翻盖折叠，时尚潮流之选。",
-      ja: "大型外画面クラムシェル、ファッション派。",
-      en: "Large cover screen clamshell, fashion pick."
-    }
-  },
-  {
-    id: "honor-200-pro",
-    brand: "Honor",
-    model: "HONOR 200 Pro",
-    price_cny: 3499,
-    release: "2024-05",
-    screen_in: 6.78,
-    battery_mah: 5200,
-    chipset: "Snapdragon 8s Gen 3",
-    camera_mp: 50,
-    categories: ["mid-range", "camera"],
-    scores: { gaming: 4, camera: 4, battery: 4, business: 4, daily: 5, foldable: 0 },
-    official_url: "https://www.honor.com/cn/",
-    summary: {
-      zh: "雅顾大师人像，轻薄中端。",
-      ja: "Studio Harcourt大師ポートレート、薄型ミドル。",
-      en: "Studio Harcourt portraits, slim mid-ranger."
-    }
-  },
-  {
-    id: "honor-x60-pro",
-    brand: "Honor",
-    model: "HONOR X60 Pro",
-    price_cny: 1799,
-    release: "2024-11",
-    screen_in: 6.78,
-    battery_mah: 6300,
-    chipset: "MediaTek Dimensity 8300-Ultra",
-    camera_mp: 108,
-    categories: ["budget"],
-    scores: { gaming: 3, camera: 3, battery: 5, business: 3, daily: 4, foldable: 0 },
-    official_url: "https://www.honor.com/cn/",
-    summary: {
-      zh: "千元抗摔，6300mAh超长续航。",
-      ja: "1000元耐衝撃、6300mAh超長時間。",
-      en: "Budget tough phone, 6300mAh mega battery."
-    }
-  }
+  // HONOR
+  makePhone(["honor-magic8-rsr", "Honor", "HONOR Magic8 RSR Porsche Design", 7999, "2026-01", 6.71, 7200, "Snapdragon 8 Elite Gen 5", 200, ["flagship", "camera", "business"], [5,5,5,5,5,0], "https://www.honor.com/cn/phones/honor-magic8-rsr-porsche-design/", { zh:"保时捷设计顶级旗舰，2亿长焦与高端材质。", ja:"Porsche Design、2億画素望遠、高級素材の最上位機。", en:"Porsche Design flagship with 200MP telephoto and premium materials." }]),
+  makePhone(["honor-magic8-pro-air", "Honor", "HONOR Magic8 Pro Air", 4999, "2026-01", 6.31, 6500, "MediaTek Dimensity 9500", 50, ["flagship", "compact", "camera"], [5,5,5,5,5,0], "https://www.honor.com/cn/phones/honor-magic8-pro-air/", { zh:"轻薄小屏旗舰，兼顾长焦、性能与商务体验。", ja:"薄型小画面ながら望遠・性能・仕事機能を妥協しない。", en:"Slim compact flagship retaining telephoto and business features." }]),
+  makePhone(["honor-magic8-pro", "Honor", "HONOR Magic8 Pro", 5699, "2025-10", 6.71, 7200, "Snapdragon 8 Elite Gen 5", 200, ["flagship", "camera", "business"], [5,5,5,5,5,0], "https://www.honor.com/cn/phones/honor-magic8-pro/", { zh:"2亿夜神长焦，AI与护眼体验完整。", ja:"2億画素夜景望遠、AI、アイケアを揃えた万能旗艦。", en:"All-round flagship with 200MP night telephoto, AI and eye care." }]),
+  makePhone(["honor-magic8", "Honor", "HONOR Magic8", 4499, "2025-10", 6.58, 7000, "Snapdragon 8 Elite Gen 5", 50, ["flagship", "business"], [5,4,5,5,5,0], "https://www.honor.com/cn/phones/honor-magic8/", { zh:"7000mAh标准旗舰，AI办公与护眼屏突出。", ja:"7000mAh、AI仕事機能、アイケア画面が強みの標準旗艦。", en:"Standard flagship highlighting 7000mAh, AI productivity and eye care." }]),
+  makePhone(["honor-magic-v6", "Honor", "HONOR Magic V6", 11999, "2026-03", 7.95, 6850, "Snapdragon 8 Elite Gen 5", 64, ["flagship", "foldable", "business"], [5,4,5,5,5,5], "https://www.honor.com/cn/phones/honor-magic-v6/", { zh:"约219克大折叠，6850mAh兼顾轻薄与续航。", ja:"約219gの大画面折りたたみ。薄さと6850mAhを両立。", en:"Approximately 219g book foldable balancing slimness and 6850mAh." }]),
+  makePhone(["honor-magic-v-flip2", "Honor", "HONOR Magic V Flip2", 5499, "2025-08", 6.82, 5500, "Snapdragon 8 Gen 3", 200, ["foldable", "camera"], [4,5,4,4,5,5], "https://www.honor.com/cn/phones/honor-magic-v-flip2/", { zh:"小折叠大外屏，2亿主摄兼顾时尚与自拍。", ja:"大型外画面と2億画素を備える縦折りファッション機。", en:"Fashion-forward flip phone with a large cover display and 200MP." }]),
+  makePhone(["honor-gt-pro", "Honor", "HONOR GT Pro", 3699, "2025-04", 6.78, 7200, "Snapdragon 8 Elite", 50, ["gaming", "high-end"], [5,3,5,3,5,0], "https://www.honor.com/cn/phones/honor-gt-pro/", { zh:"7200mAh电竞旗舰，强调稳帧与护眼直屏。", ja:"7200mAh、安定フレーム、アイケア直画面のゲーム機。", en:"7200mAh gaming flagship focused on stable frames and eye comfort." }])
 ];
 
 window.BRAND_COLORS = {
-  "Vivo": "#415fff",
-  "OPPO": "#1b7c1b",
-  "OnePlus": "#eb0028",
-  "Huawei": "#c8102e",
-  "Realme": "#ffc915",
-  "Xiaomi": "#ff6900",
-  "Honor": "#00a3e0"
+  Vivo: "#415fff", OPPO: "#1b7c1b", OnePlus: "#eb0028",
+  Huawei: "#c8102e", Realme: "#ffc915", Xiaomi: "#ff6900", Honor: "#00a3e0"
 };
 
 window.BRAND_SITES = {
-  "Vivo": "https://www.vivo.com.cn/",
-  "OPPO": "https://www.oppo.com/cn/",
-  "OnePlus": "https://www.oneplus.com/cn",
-  "Huawei": "https://www.vmall.com/",
-  "Realme": "https://www.realme.com/cn/",
-  "Xiaomi": "https://www.mi.com/index.html",
-  "Honor": "https://www.honor.com/cn/"
+  Vivo: "https://www.vivo.com.cn/", OPPO: "https://www.oppo.com/cn/",
+  OnePlus: "https://www.oneplus.com/cn", Huawei: "https://consumer.huawei.com/cn/phones/",
+  Realme: "https://www.realme.com/cn/", Xiaomi: "https://www.mi.com/index.html",
+  Honor: "https://www.honor.com/cn/phones/"
 };
 
-window.DATA_UPDATED = "2026-04-21";
+// 2026-generation AnTuTu v11 reference bands. These normalize by chipset and
+// are intended for relative ordering, not to claim a guaranteed device score.
+window.ANTUTU_PROFILES = {
+  "Snapdragon 8 Elite Gen 5": { score: 4520000, tier: "flagship" },
+  "MediaTek Dimensity 9500+": { score: 4450000, tier: "flagship" },
+  "MediaTek Dimensity 9500": { score: 4050000, tier: "flagship" },
+  "Snapdragon 8 Gen 5": { score: 3550000, tier: "high" },
+  "MediaTek Dimensity 9500s": { score: 3040000, tier: "high" },
+  "MediaTek Dimensity 9400e": { score: 2940000, tier: "mid" },
+  "Snapdragon 8 Elite": { score: 2800000, tier: "mid" },
+  "Snapdragon 8s Gen 4": { score: 2650000, tier: "mid" },
+  "MediaTek Dimensity 8500 SUPER": { score: 2400000, tier: "mid" },
+  "Snapdragon 8 Gen 3": { score: 2150000, tier: "mid" },
+  "Kirin 9030 Pro": { score: 1650000, tier: "mid" },
+  "Kirin 9030": { score: 1550000, tier: "mid" },
+  "Kirin 9030S": { score: 1450000, tier: "mid" },
+  "Kirin 9010S": { score: 1150000, tier: "entry" },
+  "Snapdragon 7 Gen 4": { score: 1100000, tier: "entry" },
+  "MediaTek Dimensity 7400-Ultra": { score: 1050000, tier: "entry" },
+  "MediaTek Dimensity 7360 SUPER": { score: 1000000, tier: "entry" },
+  "MediaTek Dimensity 7360": { score: 880000, tier: "entry" }
+};
+
+window.TIER_META = {
+  flagship: { range: "4.0M+" },
+  high: { range: "3.0–3.99M" },
+  mid: { range: "1.4–2.99M" },
+  entry: { range: "<1.4M" }
+};
+
+window.DATA_UPDATED = "2026-08-01";
